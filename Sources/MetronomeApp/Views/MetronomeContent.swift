@@ -505,8 +505,8 @@ private struct IncrementTempoButton: View {
             label: "Increments the tempo",
             identifier: TestConstants.incrementTempoButton,
             theme: theme,
-            onClick: { viewModel.changeTempo(1) },
-            onLongClick: { viewModel.changeTempo(10) }
+            onClick: { viewModel.changeTempo(delta: 1) },
+            onLongClick: { viewModel.changeTempo(delta: 10) }
         )
     }
 }
@@ -521,8 +521,8 @@ private struct DecrementTempoButton: View {
             label: "Decrements the tempo",
             identifier: TestConstants.decrementTempoButton,
             theme: theme,
-            onClick: { viewModel.changeTempo(-1) },
-            onLongClick: { viewModel.changeTempo(-10) }
+            onClick: { viewModel.changeTempo(delta: -1) },
+            onLongClick: { viewModel.changeTempo(delta: -10) }
         )
     }
 }

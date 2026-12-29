@@ -70,18 +70,16 @@ struct TickVisualizationView: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Tick visualization")
                     .accessibilityIdentifier("tick_visualization_\(beatsValue)")
-                    .onTapGesture {
-                        let generator = UIImpactFeedbackGenerator(style: .medium)
-                        generator.impactOccurred()
-                        viewModel.setGaps(viewModel.gaps.toggle(beatsValue))
-                    }
-                    .simultaneousGesture(
+                    .gesture(
                         DragGesture(minimumDistance: 0)
                             .onChanged { _ in
                                 if !isPressed { isPressed = true }
                             }
                             .onEnded { _ in
                                 isPressed = false
+                                let generator = UIImpactFeedbackGenerator(style: .medium)
+                                generator.impactOccurred()
+                                viewModel.setGaps(viewModel.gaps.toggle(beatsValue))
                             }
                     )
                 }

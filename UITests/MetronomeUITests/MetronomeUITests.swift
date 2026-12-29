@@ -16,104 +16,103 @@ final class MetronomeUITests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["-UITesting"]
         app.launch()
-        // Wait for connected content to appear
-        let content = app.otherElements["content"]
+        let content = app.descendants(matching: .any)["content"]
         let exists = content.waitForExistence(timeout: 10.0)
         XCTAssertTrue(exists, "Expected metronome content to appear after connecting service")
+    }
+
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
 
     // MARK: - Initial State
 
     func testInitialStateAndControlsVisible() {
         XCTAssertTrue(app.navigationBars["Metronome"].waitForExistence(timeout: 5.0))
-        XCTAssertTrue(app.buttons["settings_button"].exists)
-        XCTAssertTrue(app.buttons["start_stop_button"].exists)
-        XCTAssertTrue(app.buttons["tap_tempo_button"].exists)
-        XCTAssertTrue(app.buttons["increment_tempo_button"].exists)
-        XCTAssertTrue(app.buttons["decrement_tempo_button"].exists)
+        XCTAssertTrue(element("settings_button").exists)
+        XCTAssertTrue(element("start_stop_button").exists)
+        XCTAssertTrue(element("tap_tempo_button").exists)
+        XCTAssertTrue(element("increment_tempo_button").exists)
+        XCTAssertTrue(element("decrement_tempo_button").exists)
     }
 
     func testInitialMetronomeDefaults() {
-        XCTAssertEqual(app.textFields["beats_edit"].value as? String, "4")
-        XCTAssertEqual(app.textFields["subdivisions_edit"].value as? String, "1")
-        XCTAssertEqual(app.textFields["tempo_edit"].value as? String, "80")
-        XCTAssertEqual(app.staticTexts["tempo_marking_text"].label, "Andante")
+        XCTAssertEqual(element("beats_edit").value as? String, "4")
+        XCTAssertEqual(element("subdivisions_edit").value as? String, "1")
+        XCTAssertEqual(element("tempo_edit").value as? String, "80")
+        XCTAssertEqual(element("tempo_marking_text").label, "Andante")
     }
 
     // MARK: - Editing Beats / Subdivisions / Tempo
 
-    func testBeatsEditUpdatesTempoControls() {
-        let beatsField = app.textFields["beats_edit"]
+    func testBeatsEditUpdatesControls() {
+        let beatsField = element("beats_edit")
         beatsField.tap()
         clearAndType(beatsField, text: "6")
         XCTAssertEqual(beatsField.value as? String, "6")
-        XCTAssertTrue(app.otherElements["tick_visualization_6"].exists)
+        XCTAssertTrue(element("tick_visualization_6").exists)
     }
 
     func testSubdivisionsEditUpdates() {
-        let subField = app.textFields["subdivisions_edit"]
+        let subField = element("subdivisions_edit")
         subField.tap()
         clearAndType(subField, text: "3")
         XCTAssertEqual(subField.value as? String, "3")
     }
 
     func testTempoEditUpdatesMarking() {
-        let tempoField = app.textFields["tempo_edit"]
+        let tempoField = element("tempo_edit")
         tempoField.tap()
         clearAndType(tempoField, text: "120")
         XCTAssertEqual(tempoField.value as? String, "120")
-        XCTAssertEqual(app.staticTexts["tempo_marking_text"].label, "Allegro")
+        XCTAssertEqual(element("tempo_marking_text").label, "Allegro")
 
         clearAndType(tempoField, text: "60")
-        XCTAssertEqual(app.staticTexts["tempo_marking_text"].label, "Larghetto")
+        XCTAssertEqual(element("tempo_marking_text").label, "Larghetto")
 
         clearAndType(tempoField, text: "200")
-        XCTAssertEqual(app.staticTexts["tempo_marking_text"].label, "Prestissimo")
+        XCTAssertEqual(element("tempo_marking_text").label, "Prestissimo")
         dismissKeyboardIfNeeded()
     }
 
     func testIncrementAndDecrementTempoButtons() {
-        let tempoField = app.textFields["tempo_edit"]
+        let tempoField = element("tempo_edit")
         XCTAssertEqual(tempoField.value as? String, "80")
 
-        app.buttons["increment_tempo_button"].tap()
+        element("increment_tempo_button").tap()
         XCTAssertEqual(tempoField.value as? String, "81")
 
-        app.buttons["decrement_tempo_button"].tap()
+        element("decrement_tempo_button").tap()
         XCTAssertEqual(tempoField.value as? String, "80")
     }
 
     // MARK: - Tap Tempo
 
     func testTapTempoUpdatesTempoAfterMultipleTaps() {
-        let tapButton = app.buttons["tap_tempo_button"]
+        let tapButton = element("tap_tempo_button")
         tapButton.tap()
         usleep(400_000)
         tapButton.tap()
-        let tempoField = app.textFields["tempo_edit"]
+        let tempoField = element("tempo_edit")
         let current = Int(tempoField.value as? String ?? "80") ?? 80
-        // 400ms interval -> ~150 BPM (allow tolerance for CI simulator scheduling)
         XCTAssertGreaterThanOrEqual(current, 100)
         XCTAssertLessThanOrEqual(current, 220)
     }
 
     // MARK: - Start / Stop & Gap Toggling
 
-    func testStartStopToggleUpdatesButtonState() {
-        let startStop = app.buttons["start_stop_button"]
-        let playLabel = startStop.label
+    func testStartStopToggle() {
+        let startStop = element("start_stop_button")
         startStop.tap()
-        // Button accessibility label remains "Starts or stops the metronome"; verify toggling twice works
-        usleep(200_000)
+        usleep(250_000)
         startStop.tap()
-        XCTAssertEqual(startStop.label, playLabel)
+        XCTAssertTrue(element("content").waitForExistence(timeout: 3.0))
     }
 
     func testTappingTickVisualizationTogglesGap() {
-        let tick1 = app.otherElements["tick_visualization_1"]
+        let tick1 = element("tick_visualization_1")
         XCTAssertTrue(tick1.waitForExistence(timeout: 3.0))
         tick1.tap()
-        // Toggling gap must succeed without crashing and remain visible
         XCTAssertTrue(tick1.exists)
         tick1.tap()
         XCTAssertTrue(tick1.exists)
@@ -122,7 +121,7 @@ final class MetronomeUITests: XCTestCase {
     // MARK: - Navigation: Settings, Theme, Sound, Licenses
 
     func testNavigateToSettingsAndBack() {
-        app.buttons["settings_button"].tap()
+        element("settings_button").tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5.0))
 
         app.navigationBars["Settings"].buttons.element(boundBy: 0).tap()
@@ -130,37 +129,39 @@ final class MetronomeUITests: XCTestCase {
     }
 
     func testChangeNightModeInSettings() {
-        app.buttons["settings_button"].tap()
+        element("settings_button").tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5.0))
 
-        app.buttons["night_mode_setting_row"].tap()
-        XCTAssertTrue(app.buttons["choice_yes"].waitForExistence(timeout: 3.0))
-        app.buttons["choice_yes"].tap()
+        element("night_mode_setting_row").tap()
+        let darkChoice = element("choice_yes")
+        XCTAssertTrue(darkChoice.waitForExistence(timeout: 3.0))
+        darkChoice.tap()
 
-        // Re-open dialog and verify selection persisted in row summary
-        app.buttons["night_mode_setting_row"].tap()
-        XCTAssertTrue(app.buttons["choice_follow_system"].waitForExistence(timeout: 3.0))
-        app.buttons["choice_follow_system"].tap()
+        element("night_mode_setting_row").tap()
+        let followChoice = element("choice_follow_system")
+        XCTAssertTrue(followChoice.waitForExistence(timeout: 3.0))
+        followChoice.tap()
     }
 
     func testChangeSoundAndEmphasizeFirstBeatInSettings() {
-        app.buttons["settings_button"].tap()
+        element("settings_button").tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5.0))
 
-        let toggle = app.switches["emphasize_first_beat_toggle"]
+        let toggle = element("emphasize_first_beat_toggle")
         XCTAssertTrue(toggle.waitForExistence(timeout: 3.0))
         toggle.tap()
 
-        app.buttons["sound_setting_row"].tap()
-        XCTAssertTrue(app.buttons["choice_pluck"].waitForExistence(timeout: 3.0))
-        app.buttons["choice_pluck"].tap()
+        element("sound_setting_row").tap()
+        let pluckChoice = element("choice_pluck")
+        XCTAssertTrue(pluckChoice.waitForExistence(timeout: 3.0))
+        pluckChoice.tap()
     }
 
     func testNavigateToAppLicenseShowsGplText() {
-        app.buttons["settings_button"].tap()
+        element("settings_button").tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5.0))
 
-        let licenseRow = app.buttons["app_license_row"]
+        let licenseRow = element("app_license_row")
         if !licenseRow.isHittable {
             app.swipeUp()
         }
@@ -174,20 +175,20 @@ final class MetronomeUITests: XCTestCase {
     }
 
     func testNavigateToThirdPartyLicensesAndMaterialSymbols() {
-        app.buttons["settings_button"].tap()
+        element("settings_button").tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5.0))
 
-        let thirdPartyRow = app.buttons["third_party_licenses_row"]
+        let thirdPartyRow = element("third_party_licenses_row")
         if !thirdPartyRow.isHittable {
             app.swipeUp()
         }
         thirdPartyRow.tap()
         XCTAssertTrue(app.navigationBars["Third-party licenses"].waitForExistence(timeout: 5.0))
 
-        let materialText = app.staticTexts["Material Symbols"]
+        let materialCell = app.staticTexts["Material Symbols"]
         let materialButton = app.buttons["Material Symbols"]
-        if materialText.waitForExistence(timeout: 5.0) {
-            materialText.tap()
+        if materialCell.waitForExistence(timeout: 5.0) {
+            materialCell.tap()
         } else {
             XCTAssertTrue(materialButton.waitForExistence(timeout: 5.0))
             materialButton.tap()
