@@ -189,23 +189,14 @@ struct MetronomeContentView: View {
     // MARK: - Adaptive Control Sections
 
     private var adaptiveControlSections: some View {
-        ViewThatFits(in: .vertical) {
-            VStack(spacing: 0) {
-                Spacer(minLength: theme.generalSpacing)
-                BeatsControlSection(viewModel: viewModel, theme: theme)
-                Spacer(minLength: theme.generalSpacing)
-                SubdivisionsControlSection(viewModel: viewModel, theme: theme)
-                Spacer(minLength: theme.generalSpacing)
-                TempoControlSection(viewModel: viewModel, theme: theme)
-                Spacer(minLength: theme.generalSpacing)
-            }
-
-            ScrollView(.vertical, showsIndicators: true) {
+        GeometryReader { geometry in
+            ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: theme.generalSpacing) {
                     BeatsControlSection(viewModel: viewModel, theme: theme)
                     SubdivisionsControlSection(viewModel: viewModel, theme: theme)
                     TempoControlSection(viewModel: viewModel, theme: theme)
                 }
+                .frame(minHeight: geometry.size.height, alignment: .center)
                 .padding(.vertical, theme.generalSpacing)
             }
         }
