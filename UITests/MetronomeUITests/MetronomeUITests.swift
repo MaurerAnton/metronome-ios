@@ -47,7 +47,6 @@ final class MetronomeUITests: XCTestCase {
 
     func testBeatsEditUpdatesControls() {
         let beatsField = element("beats_edit")
-        beatsField.tap()
         clearAndType(beatsField, text: "6")
         XCTAssertEqual(beatsField.value as? String, "6")
         XCTAssertTrue(element("tick_visualization_6").exists)
@@ -55,14 +54,12 @@ final class MetronomeUITests: XCTestCase {
 
     func testSubdivisionsEditUpdates() {
         let subField = element("subdivisions_edit")
-        subField.tap()
         clearAndType(subField, text: "3")
         XCTAssertEqual(subField.value as? String, "3")
     }
 
     func testTempoEditUpdatesMarking() {
         let tempoField = element("tempo_edit")
-        tempoField.tap()
         clearAndType(tempoField, text: "120")
         XCTAssertEqual(tempoField.value as? String, "120")
         XCTAssertEqual(element("tempo_marking_text").label, "Allegro")
@@ -198,11 +195,11 @@ final class MetronomeUITests: XCTestCase {
     // MARK: - Helpers
 
     private func clearAndType(_ field: XCUIElement, text: String) {
-        guard let current = field.value as? String, !current.isEmpty else {
-            field.typeText(text)
-            return
-        }
-        let deleteString = String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count)
+        // Tap near the trailing edge so the insertion caret is placed after existing text
+        // even when the TextField uses centered alignment for single digits.
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
+        let current = field.value as? String ?? ""
+        let deleteString = String(repeating: XCUIKeyboardKey.delete.rawValue, count: max(current.count, 1))
         field.typeText(deleteString + text)
     }
 
