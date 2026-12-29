@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: Metronome
+options:
+  bundleIdPrefix: com.maureranton
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_TESTABILITY: YES
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  MetronomeCore:
+    type: library.static
+    platform: iOS
+    sources:
+      - path: Sources/MetronomeCore
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: MetronomeCore
+        DEFINES_MODULE: YES
+
+  Metronome:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/MetronomeApp
+      - path: Resources/Assets.xcassets
+      - path: Resources/Sounds
+        type: folder
+      - path: Resources/Licenses
+        type: folder
+    dependencies:
+      - target: MetronomeCore
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Metronome
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UIBackgroundModes:
+          - audio
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.metronome
+        PRODUCT_NAME: Metronome
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Config/Info.plist
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+
+  MetronomeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/MetronomeTests
+        excludes:
+          - Fixtures
+    dependencies:
+      - target: MetronomeCore
+      - target: Metronome
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.metronome.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Metronome.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Metronome"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  MetronomeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests/MetronomeUITests
+    dependencies:
+      - target: Metronome
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.metronome.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Metronome
+
+schemes:
+  Metronome:
+    build:
+      targets:
+        MetronomeCore: all
+        Metronome: all
+        MetronomeTests: [test]
+        MetronomeUITests: [test]
+    test:
+      gatherCoverageData: true
+      targets:
+        - name: MetronomeTests
+        - name: MetronomeUITests

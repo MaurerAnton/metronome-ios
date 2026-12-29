@@ -1,0 +1,19 @@
+Metronome iOS
+Copyright (C) 2026 Anton Maurer and contributors
+
+This repository is a native iOS (Swift / SwiftUI / AVFoundation) port of
+Metronome (Android), originally created by Philipp Bobek and contributors.
+
+Upstream Project:
+  Name: Metronome
+  Repository: https://github.com/Kr0oked/Metronome
+  Upstream Commit: 17d91b8
+  Author: Philipp Bobek <philipp.bobek@mailbox.org>
+  Upstream License: GNU General Public License v3.0 only (GPL-3.0-only)
+
+Original bundled assets (all 12 WAV sound samples and license texts) are ported
+verbatim from upstream res/raw/*.wav and res/raw/license_*.txt under the terms
+of the GNU General Public License v3.0 only.
+
+This port is licensed under the GNU General Public License v3.0 only
+(GPL-3.0-only). See the LICENSE file for the full license text.
