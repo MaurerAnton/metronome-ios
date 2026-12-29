@@ -8,6 +8,7 @@
 import SwiftUI
 import UIKit
 import Combine
+import MetronomeCore
 
 struct TickVisualizationView: View {
     @ObservedObject var viewModel: MetronomeViewModel

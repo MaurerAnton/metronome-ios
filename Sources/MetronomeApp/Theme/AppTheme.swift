@@ -6,6 +6,7 @@
 // Port of upstream com.bobek.metronome.ui.theme.Color, Theme, and dimens.xml.
 
 import SwiftUI
+import MetronomeCore
 
 public struct AppColorScheme {
     public let isDark: Bool

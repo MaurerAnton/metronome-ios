@@ -6,6 +6,7 @@
 // Port of upstream com.bobek.metronome.ui.licenses.ThirdPartyLicensesScreen.kt and LicenseScreen.kt.
 
 import SwiftUI
+import MetronomeCore
 
 struct ThirdPartyLicensesView: View {
     let libraryNames: [String]

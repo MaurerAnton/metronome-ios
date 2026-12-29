@@ -6,6 +6,7 @@
 // Port of upstream com.bobek.metronome.ui.settings.SettingsScreen.kt and SingleChoiceDialog.kt.
 
 import SwiftUI
+import MetronomeCore
 
 struct SettingsScreen: View {
     @ObservedObject var appViewModel: AppViewModel
@@ -51,8 +52,13 @@ struct SettingsScreen: View {
                     }
                     .accessibilityIdentifier("sound_setting_row")
                 } header: {
-                    Label("Metronome", systemImage: "metronome")
-                        .foregroundColor(colorScheme.primary)
+                    Label {
+                        Text("Metronome")
+                    } icon: {
+                        MetronomeGlyphIcon(color: colorScheme.primary)
+                            .frame(width: 18, height: 18)
+                    }
+                    .foregroundColor(colorScheme.primary)
                 }
 
                 // Display Section

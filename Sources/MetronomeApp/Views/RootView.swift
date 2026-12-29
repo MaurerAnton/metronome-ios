@@ -6,6 +6,7 @@
 // Port of upstream com.bobek.metronome.ui.MainContent (NavHost routes & theme wiring).
 
 import SwiftUI
+import MetronomeCore
 
 enum AppRoute: Hashable {
     case settings

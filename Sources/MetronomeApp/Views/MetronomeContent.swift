@@ -7,6 +7,7 @@
 
 import SwiftUI
 import UIKit
+import MetronomeCore
 
 enum TestConstants {
     static let content = "content"
@@ -437,9 +438,8 @@ private struct TapTempoButton: View {
             generator.impactOccurred()
             viewModel.tapTempo()
         }) {
-            Image(systemName: "metronome")
-                .font(.system(size: theme.buttonIconSize * 0.9, weight: .medium))
-                .foregroundColor(theme.colorScheme.onSecondaryContainer)
+            MetronomeGlyphIcon(color: theme.colorScheme.onSecondaryContainer)
+                .frame(width: theme.buttonIconSize * 0.95, height: theme.buttonIconSize * 0.95)
                 .frame(
                     minWidth: theme.buttonWidth * 0.65,
                     minHeight: min(theme.buttonHeight, 72)
@@ -453,6 +453,45 @@ private struct TapTempoButton: View {
         .buttonStyle(.plain)
         .accessibilityLabel("Tap multiple times to set the tempo")
         .accessibilityIdentifier(TestConstants.tapTempoButton)
+    }
+}
+
+/// Vector metronome glyph matching upstream `ic_metronome.xml` / `ic_launcher_foreground.xml`.
+struct MetronomeGlyphIcon: View {
+    let color: Color
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            ZStack {
+                // Body trapezoid
+                Path { path in
+                    path.move(to: CGPoint(x: w * 0.50, y: h * 0.08))
+                    path.addLine(to: CGPoint(x: w * 0.78, y: h * 0.88))
+                    path.addLine(to: CGPoint(x: w * 0.22, y: h * 0.88))
+                    path.closeSubpath()
+                }
+                .fill(color)
+
+                // Inner scale cutout
+                Path { path in
+                    path.move(to: CGPoint(x: w * 0.50, y: h * 0.24))
+                    path.addLine(to: CGPoint(x: w * 0.69, y: h * 0.82))
+                    path.addLine(to: CGPoint(x: w * 0.31, y: h * 0.82))
+                    path.closeSubpath()
+                }
+                .fill(Color.black.opacity(0.22))
+
+                // Pendulum arm
+                Path { path in
+                    path.move(to: CGPoint(x: w * 0.50, y: h * 0.80))
+                    path.addLine(to: CGPoint(x: w * 0.78, y: h * 0.24))
+                }
+                .stroke(color, style: StrokeStyle(lineWidth: max(2, w * 0.06), lineCap: .round))
+            }
+        }
+        .aspectRatio(1, contentMode: .fit)
     }
 }
 
