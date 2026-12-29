@@ -22,6 +22,7 @@ struct ThirdPartyLicensesView: View {
                     Text(libraryName)
                         .foregroundColor(colorScheme.onSurface)
                 }
+                .accessibilityIdentifier("third_party_library_\(libraryName)")
             }
             .scrollContentBackground(.hidden)
         }

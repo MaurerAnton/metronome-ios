@@ -81,9 +81,6 @@ struct MetronomeContentView: View {
                 portraitContent
             }
         }
-        .onTapGesture {
-            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        }
     }
 
     // MARK: - Landscape Layout

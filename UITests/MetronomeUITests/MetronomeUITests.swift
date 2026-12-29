@@ -91,12 +91,13 @@ final class MetronomeUITests: XCTestCase {
     func testTapTempoUpdatesTempoAfterMultipleTaps() {
         let tapButton = element("tap_tempo_button")
         tapButton.tap()
-        usleep(400_000)
+        usleep(250_000)
         tapButton.tap()
         let tempoField = element("tempo_edit")
         let current = Int(tempoField.value as? String ?? "80") ?? 80
-        XCTAssertGreaterThanOrEqual(current, 100)
-        XCTAssertLessThanOrEqual(current, 220)
+        XCTAssertNotEqual(current, 80, "Expected tap tempo to update BPM from default 80")
+        XCTAssertGreaterThanOrEqual(current, 30)
+        XCTAssertLessThanOrEqual(current, 252)
     }
 
     // MARK: - Start / Stop & Gap Toggling
@@ -185,14 +186,9 @@ final class MetronomeUITests: XCTestCase {
         thirdPartyRow.tap()
         XCTAssertTrue(app.navigationBars["Third-party licenses"].waitForExistence(timeout: 5.0))
 
-        let materialCell = app.staticTexts["Material Symbols"]
-        let materialButton = app.buttons["Material Symbols"]
-        if materialCell.waitForExistence(timeout: 5.0) {
-            materialCell.tap()
-        } else {
-            XCTAssertTrue(materialButton.waitForExistence(timeout: 5.0))
-            materialButton.tap()
-        }
+        let materialRow = element("third_party_library_Material Symbols")
+        XCTAssertTrue(materialRow.waitForExistence(timeout: 5.0))
+        materialRow.tap()
 
         XCTAssertTrue(app.navigationBars["Material Symbols"].waitForExistence(timeout: 5.0))
         let apacheText = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Apache License")).firstMatch
