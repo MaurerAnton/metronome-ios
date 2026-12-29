@@ -28,8 +28,8 @@ public enum AppNightMode: String, CaseIterable, Equatable, Hashable, Sendable, C
 
     public static func forPreferenceValue(_ preferenceValue: String) -> AppNightMode {
         switch preferenceValue {
-        case PreferenceConstants.NIGHT_MODE_VALUE_NO: return .no
-        case PreferenceConstants.NIGHT_MODE_VALUE_YES: return .yes
+        case PreferenceConstants.nightModeValueNo: return .no
+        case PreferenceConstants.nightModeValueYes: return .yes
         default: return .followSystem
         }
     }

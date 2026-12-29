@@ -326,9 +326,7 @@ public final class AVAudioEngineMetronomeService: NSObject, MetronomeServiceProt
     }
 
     private let scratchMonoCapacity = 8192
-    private lazy var scratchMonoBuffer: [Float] = {
-        [Float](repeating: 0, count: scratchMonoCapacity)
-    }()
+    private var scratchMonoBuffer = [Float](repeating: 0, count: 8192)
 
     private func copyScratchToABL(ablPointer: UnsafeMutableAudioBufferListPointer, count: Int, frameOffset: Int) {
         scratchMonoBuffer.withUnsafeBufferPointer { src in

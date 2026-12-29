@@ -72,8 +72,6 @@ targets:
     platform: iOS
     sources:
       - path: Tests/MetronomeTests
-        excludes:
-          - Fixtures
     dependencies:
       - target: MetronomeCore
       - target: Metronome

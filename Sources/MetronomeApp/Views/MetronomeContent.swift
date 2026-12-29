@@ -6,6 +6,7 @@
 // Port of upstream com.bobek.metronome.ui.metronome.MetronomeContent.kt and MetronomeScreen.kt.
 
 import SwiftUI
+import UIKit
 
 enum TestConstants {
     static let content = "content"
@@ -46,6 +47,7 @@ struct MetronomeScreen: View {
                         .accessibilityLabel("Connecting")
                 } else {
                     MetronomeContentView(viewModel: viewModel, theme: theme)
+                        .accessibilityElement(children: .contain)
                         .accessibilityIdentifier(TestConstants.content)
                 }
             }
@@ -57,9 +59,9 @@ struct MetronomeScreen: View {
                 NavigationLink(value: AppRoute.settings) {
                     Image(systemName: "gearshape")
                         .font(.system(size: 20))
-                        .accessibilityLabel("Settings")
-                        .accessibilityIdentifier(TestConstants.settingsButton)
                 }
+                .accessibilityLabel("Settings")
+                .accessibilityIdentifier(TestConstants.settingsButton)
             }
         }
     }

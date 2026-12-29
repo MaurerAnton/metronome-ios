@@ -184,9 +184,14 @@ final class MetronomeUITests: XCTestCase {
         thirdPartyRow.tap()
         XCTAssertTrue(app.navigationBars["Third-party licenses"].waitForExistence(timeout: 5.0))
 
-        let materialRow = app.staticTexts["Material Symbols"]
-        XCTAssertTrue(materialRow.waitForExistence(timeout: 5.0))
-        materialRow.tap()
+        let materialText = app.staticTexts["Material Symbols"]
+        let materialButton = app.buttons["Material Symbols"]
+        if materialText.waitForExistence(timeout: 5.0) {
+            materialText.tap()
+        } else {
+            XCTAssertTrue(materialButton.waitForExistence(timeout: 5.0))
+            materialButton.tap()
+        }
 
         XCTAssertTrue(app.navigationBars["Material Symbols"].waitForExistence(timeout: 5.0))
         let apacheText = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Apache License")).firstMatch

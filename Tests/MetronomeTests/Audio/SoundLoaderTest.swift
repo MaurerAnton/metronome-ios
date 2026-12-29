@@ -52,7 +52,7 @@ final class SoundLoaderTest: XCTestCase {
     }
 
     func testSoundProviderLoadsAll12BundledClickSamples() {
-        let appBundle = Bundle(for: AppBundleLocator.self)
+        let appBundle = Bundle(for: SoundLoaderTestBundleMarker.self)
         let mainBundle = Bundle.main
         let provider = SoundProvider(bundle: mainBundle, subdirectory: "Sounds")
         let providerFallback = SoundProvider(bundle: appBundle, subdirectory: "Sounds")
@@ -78,4 +78,4 @@ final class SoundLoaderTest: XCTestCase {
     }
 }
 
-private final class AppBundleLocator {}
+private final class SoundLoaderTestBundleMarker {}

@@ -54,10 +54,10 @@ public enum Sound: String, CaseIterable, Equatable, Hashable, Sendable, Codable,
 
     public static func forPreferenceValue(_ preferenceValue: String) -> Sound {
         switch preferenceValue {
-        case PreferenceConstants.SOUND_VALUE_SQUARE_WAVE: return .squareWave
-        case PreferenceConstants.SOUND_VALUE_SINE_WAVE: return .sineWave
-        case PreferenceConstants.SOUND_VALUE_RISSET_DRUM: return .rissetDrum
-        case PreferenceConstants.SOUND_VALUE_PLUCK: return .pluck
+        case PreferenceConstants.soundValueSquareWave: return .squareWave
+        case PreferenceConstants.soundValueSineWave: return .sineWave
+        case PreferenceConstants.soundValueRissetDrum: return .rissetDrum
+        case PreferenceConstants.soundValuePluck: return .pluck
         default: return .squareWave
         }
     }

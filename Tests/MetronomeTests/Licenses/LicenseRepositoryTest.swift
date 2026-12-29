@@ -93,7 +93,7 @@ final class LicenseRepositoryTest: XCTestCase {
 
     func testBundledLicensesLoadFromAppBundle() {
         let repoMain = LicenseRepository(bundle: Bundle.main, subdirectory: "Licenses")
-        let repoTest = LicenseRepository(bundle: Bundle(for: AppBundleLocator.self), subdirectory: "Licenses")
+        let repoTest = LicenseRepository(bundle: Bundle(for: LicenseRepositoryTestBundleMarker.self), subdirectory: "Licenses")
         let repo = repoMain.getAppLicenseContent().isEmpty ? repoTest : repoMain
         let gplText = repo.getAppLicenseContent()
         XCTAssertTrue(gplText.contains("GNU GENERAL PUBLIC LICENSE"))
@@ -104,4 +104,4 @@ final class LicenseRepositoryTest: XCTestCase {
     }
 }
 
-private final class AppBundleLocator {}
+private final class LicenseRepositoryTestBundleMarker {}

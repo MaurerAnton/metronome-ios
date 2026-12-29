@@ -46,7 +46,7 @@ public enum SoundLoader {
 
         var floats = [Float](repeating: 0, count: frameCount)
         let payloadSlice = bytes[startOfSound..<(startOfSound + frameCount * MemoryLayout<Float>.size)]
-        _ = floats.withUnsafeMutableBytes { dest in
+        floats.withUnsafeMutableBytes { dest in
             payloadSlice.withUnsafeBytes { src in
                 dest.copyMemory(from: src)
             }

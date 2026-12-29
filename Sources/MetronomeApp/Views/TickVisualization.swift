@@ -6,6 +6,7 @@
 // Port of upstream com.bobek.metronome.ui.metronome.TickVisualization.kt.
 
 import SwiftUI
+import UIKit
 import Combine
 
 struct TickVisualizationView: View {
@@ -65,6 +66,7 @@ struct TickVisualizationView: View {
                     .contentShape(Circle())
                     .scaleEffect(isPressed ? 0.92 : 1.0)
                     .animation(.easeOut(duration: 0.12), value: isPressed)
+                    .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Tick visualization")
                     .accessibilityIdentifier("tick_visualization_\(beatsValue)")
                     .onTapGesture {
