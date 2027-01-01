@@ -1,11 +1,11 @@
-# Xcode
-build-test/
-build-ios/
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.swiftpm/
+.build/
 DerivedData/
-*.xcworkspace/xcuserdata/
-*.xcodeproj/xcuserdata/
-*.xcodeproj/project.xcworkspace/xcuserdata/
-.DS_Store
+build-ios/
 __pycache__/
 *.pyc
-.swiftpm/
